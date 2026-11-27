@@ -183,25 +183,25 @@
 }
 
 .ph--portrait {
-  --photo: url("/images/about.jpg");
+  --photo: url("/images/Gemini_Generated_Image_kczs9hkczs9hkczs.jpg");
   --figure: 0;
   background-position: center center;
 }
 
 .ph--frost-suit {
-  --photo: url("/images/product-frost-suit.jpg");
+  --photo: url("/images/Gemini_Generated_Image_kczs9hkczs9hkczs.jpg");
   --figure: 0;
   background-position: center;
 }
 
 .ph--shadow-wrap {
-  --photo: url("/images/product-shadow-wrap.jpg");
+  --photo: url("/images/Gemini_Generated_Image_3q9hvv3q9hvv3q9h.jpg");
   --figure: 0;
   background-position: center;
 }
 
 .ph--stone-hoodie {
-  --photo: url("/images/product-stone-hoodie.jpg");
+  --photo: url("/images/Gemini_Generated_Image_3q9hvv3q9hvv3q9h.jpg");
   --figure: 0;
   background-position: center;
 }
