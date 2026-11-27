@@ -1,0 +1,135 @@
+.collection {
+  padding: var(--section-pad) var(--gutter);
+  background: var(--white);
+}
+
+.collection__title {
+  font-size: clamp(40px, 7.4vw, 120px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+.collection__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 11px 22px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  font-size: clamp(13px, 1.05vw, 15px);
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--black);
+  transform: translateY(-2px);
+}
+
+.chip--active {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: min(100%, 260px);
+  padding: 11px 20px;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  transition: border-color 0.3s var(--ease-out);
+}
+
+.search:focus-within {
+  border-color: var(--black);
+}
+
+.search__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: var(--black);
+  -webkit-mask: var(--icon-search) center / contain no-repeat;
+  mask: var(--icon-search) center / contain no-repeat;
+}
+
+.search__input {
+  flex: 1;
+  width: 100%;
+  font-size: 14px;
+}
+
+.search__input::placeholder {
+  color: var(--grey);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.product__image {
+  width: 100%;
+}
+
+.product:hover .product__image::after {
+  transform: scale(1.05) translateY(-1%);
+}
+
+.product__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.product__name {
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.product__price {
+  margin-top: 4px;
+  font-size: clamp(13px, 1vw, 15px);
+  color: var(--grey);
+}
+
+.collection__empty {
+  padding: 40px 0;
+  color: var(--grey);
+}
+
+@media (max-width: 960px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,17 +8,17 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 
 export default function App() {
-    useReveal();
+  useReveal();
 
-    return (
-        <main>
-            <Hero />
-            <Collection />
-            <About />
-            <Lookbook />
-            <Services />
-            <Contact />
-            <Footer />
-        </main>
-    );
+  return (
+    <main>
+      <Hero />
+      <Collection />
+      <About />
+      <Lookbook />
+      <Services />
+      <Contact />
+      <Footer />
+    </main>
+  );
 }

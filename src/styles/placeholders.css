@@ -1,0 +1,257 @@
+.ph {
+  --figure: 1;
+  --figure-color: #5a1208;
+  --head-x: 50%;
+  --head-y: 36%;
+  --head-size: 20%;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    var(--photo, none),
+    radial-gradient(120% 90% at 20% 10%, var(--orange-light), transparent 60%),
+    linear-gradient(160deg, var(--orange) 0%, #d4380d 60%, var(--red) 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+.ph::before,
+.ph::after {
+  content: "";
+  position: absolute;
+  opacity: var(--figure);
+  pointer-events: none;
+}
+
+.ph::before {
+  left: var(--head-x);
+  top: var(--head-y);
+  width: var(--head-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8c2a12, var(--figure-color) 70%);
+  transform: translate(-50%, -50%);
+}
+
+.ph::after {
+  left: 50%;
+  bottom: -18%;
+  width: 78%;
+  height: 52%;
+  border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+  background: linear-gradient(180deg, var(--figure-color), #2a0a05);
+  transform: translateX(-50%);
+}
+
+.ph--hero {
+  --figure-color: #6a1409;
+  --head-x: 40%;
+  --head-y: 38%;
+  --head-size: 17%;
+  background-image:
+    var(--photo, none),
+    radial-gradient(70% 90% at 15% 55%, rgba(255, 140, 20, 0.95), transparent 70%),
+    radial-gradient(60% 80% at 100% 10%, rgba(255, 170, 40, 0.9), transparent 65%),
+    linear-gradient(135deg, #f26a0a 0%, #c8200c 55%, #a8130a 100%);
+}
+
+.ph--product {
+  --cut-size: clamp(22px, 2.6vw, 38px);
+  --outfit: #9aa3ad;
+  --edge: #6b6b68;
+  aspect-ratio: 4 / 5;
+  background: var(--edge);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-size)), calc(100% - var(--cut-size)) 100%, 0 100%);
+}
+
+.ph--product::before {
+  inset: 1px;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  transform: none;
+  left: 1px;
+  top: 1px;
+  background: linear-gradient(180deg, #ffffff, #f2f2f0);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-size)), calc(100% - var(--cut-size)) 100%, 0 100%);
+  opacity: 1;
+}
+
+.ph--product::after {
+  inset: 10% 0 8% 0;
+  left: 0;
+  bottom: auto;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  transform: none;
+  opacity: 1;
+  background:
+    radial-gradient(circle at 50% 5%, #1d1d1d 0 5.5%, transparent 6%),
+    radial-gradient(ellipse 30% 22% at 50% 30%, var(--outfit) 0 98%, transparent 100%),
+    radial-gradient(ellipse 22% 34% at 50% 62%, var(--outfit) 0 98%, transparent 100%),
+    radial-gradient(ellipse 10% 4% at 44% 96%, #e8e8e8 0 98%, transparent 100%),
+    radial-gradient(ellipse 10% 4% at 56% 96%, #e8e8e8 0 98%, transparent 100%);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.ph--frost-suit {
+  --outfit: #aab5c0;
+}
+
+.ph--shadow-wrap {
+  --outfit: #4d494b;
+}
+
+.ph--stone-hoodie {
+  --outfit: #8f8b84;
+}
+
+.ph--charcoal-puffer {
+  --outfit: #343434;
+}
+
+.ph--portrait {
+  --figure-color: #8a2a10;
+  --head-x: 45%;
+  --head-y: 40%;
+  --head-size: 26%;
+  background-image:
+    var(--photo, none),
+    radial-gradient(90% 70% at 50% 40%, var(--orange-light), transparent 70%),
+    linear-gradient(135deg, #e5430c, #f27405 60%, #f5871a);
+}
+
+.ph--lookbook {
+  --figure-color: #7a1a0a;
+  --head-x: 42%;
+  --head-y: 36%;
+  --head-size: 24%;
+  background-image:
+    var(--photo, none),
+    radial-gradient(80% 70% at 60% 30%, #f59a1a, transparent 70%),
+    linear-gradient(180deg, #ee7a0c, #d4500a 70%, #c2410a);
+}
+
+.ph--card-red {
+  --figure-color: #3a0a08;
+  --head-size: 30%;
+  --head-y: 42%;
+  background-image:
+    var(--photo, none),
+    radial-gradient(90% 60% at 70% 20%, #ff3b1f, transparent 70%),
+    linear-gradient(135deg, #2a0f10, #7a0f0a);
+}
+
+.ph--card-teal {
+  --figure-color: #123a3d;
+  --head-size: 30%;
+  --head-y: 40%;
+  background-image:
+    var(--photo, none),
+    radial-gradient(80% 60% at 20% 30%, #ff5a2a, transparent 60%),
+    linear-gradient(135deg, #0f4a52, #12262c);
+}
+
+.ph--service {
+  --figure-color: #5a1a0a;
+  --head-x: 55%;
+  --head-y: 42%;
+  --head-size: 26%;
+}
+
+.ph--thumb {
+  --figure-color: #7a2a12;
+  --head-size: 28%;
+  --head-y: 40%;
+}
+
+.ph--contact {
+  --figure-color: #2a0f06;
+  --head-x: 50%;
+  --head-y: 42%;
+  --head-size: 34%;
+  background-image:
+    var(--photo, none),
+    radial-gradient(90% 70% at 50% 20%, #ffc21a, transparent 70%),
+    linear-gradient(180deg, #ffb210, #f27405 70%, #e5530c);
+}
+
+.ph--hero {
+  --photo: url("/images/Gemini_Generated_Image_kczs9hkczs9hkczs.jpg");
+  --figure: 0;
+  background-position: center 35%;
+}
+
+.ph--portrait {
+  --photo: url("/images/about.jpg");
+  --figure: 0;
+  background-position: center center;
+}
+
+.ph--frost-suit {
+  --photo: url("/images/product-frost-suit.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--shadow-wrap {
+  --photo: url("/images/product-shadow-wrap.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--stone-hoodie {
+  --photo: url("/images/product-stone-hoodie.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--charcoal-puffer {
+  --photo: url("/images/product-charcoal-puffer.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--lookbook {
+  --photo: url("/images/33.jpg");
+  --figure: 0;
+  background-position: center 30%;
+}
+
+.ph--card-red {
+  --photo: url("/images/lookbook-card-1.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--card-teal {
+  --photo: url("/images/lookbook-card-2.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--service {
+  --photo: url("/images/12.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--thumb {
+  --photo: url("/images/image 1.png");
+  --figure: 0;
+  background-position: center;
+}
+
+.ph--contact {
+  --photo: url("/images/contact.jpg");
+  --figure: 0;
+  background-position: center;
+}
+
+.lookbook__knit {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .08), rgba(0, 0, 0, .08)),
+    url("/images/image 1.png");
+  background-size: cover;
+  background-position: center;
+}

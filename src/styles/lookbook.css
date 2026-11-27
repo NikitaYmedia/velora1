@@ -1,0 +1,129 @@
+.lookbook {
+  position: relative;
+  overflow: hidden;
+  padding: var(--gutter) var(--gutter) 0;
+  background: var(--black);
+  color: var(--white);
+}
+
+.lookbook__top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(120px, 22%) 1fr auto;
+  align-items: start;
+  gap: var(--gutter);
+  margin-bottom: clamp(24px, 4vw, 64px);
+}
+
+.lookbook__knit {
+  height: clamp(110px, 13vw, 190px);
+  margin-left: calc(var(--gutter) * -1);
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 7px),
+    linear-gradient(135deg, #e5530c, #f27405);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.lookbook__copy {
+  max-width: 52ch;
+  font-size: clamp(12px, 1.05vw, 15px);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.lookbook__dashes {
+  align-self: center;
+  width: 30px;
+  height: 1px;
+  background: var(--white);
+  box-shadow:
+    0 10px 0 var(--white),
+    0 -10px 0 var(--white);
+}
+
+.lookbook__stage {
+  position: relative;
+  height: clamp(420px, 62vw, 900px);
+}
+
+.lookbook__main {
+  position: absolute;
+  inset: 0 0 clamp(70px, 14vw, 200px) 0;
+  --head-x: 38%;
+}
+
+.lookbook__card {
+  position: absolute;
+  width: clamp(110px, 18vw, 260px);
+  aspect-ratio: 4 / 4.4;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%, 0 88%);
+  animation: float-y 6s ease-in-out infinite;
+}
+
+.lookbook__card--top {
+  top: 6%;
+  right: 12%;
+  rotate: 8deg;
+}
+
+.lookbook__card--bottom {
+  left: 12%;
+  bottom: clamp(90px, 16vw, 230px);
+  rotate: -8deg;
+  animation-delay: -3s;
+}
+
+.lookbook__season {
+  position: absolute;
+  z-index: 2;
+  left: 3%;
+  top: 5%;
+  font-size: clamp(22px, 3.6vw, 56px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.lookbook__title {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  font-size: clamp(64px, 19.5vw, 340px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--white);
+}
+
+.lookbook__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  font-size: clamp(10px, 0.9vw, 13px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lookbook__meta-line {
+  width: clamp(40px, 6vw, 90px);
+  height: 1px;
+  background: currentColor;
+}
+
+@media (max-width: 760px) {
+  .lookbook__top {
+    grid-template-columns: 1fr;
+  }
+
+  .lookbook__knit,
+  .lookbook__dashes {
+    display: none;
+  }
+}

@@ -1,0 +1,151 @@
+.circle-btn {
+  --size: clamp(36px, 3.4vw, 46px);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.circle-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 42%;
+  height: 42%;
+  background: currentColor;
+  -webkit-mask: var(--icon-arrow-ne) center / contain no-repeat;
+  mask: var(--icon-arrow-ne) center / contain no-repeat;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.circle-btn--right::before {
+  -webkit-mask-image: var(--icon-arrow-right);
+  mask-image: var(--icon-arrow-right);
+}
+
+.circle-btn--ghost {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.7);
+  width: clamp(48px, 5vw, 66px);
+  height: clamp(48px, 5vw, 66px);
+}
+
+.circle-btn--ghost:hover {
+  background: var(--white);
+  color: var(--orange);
+}
+
+.circle-btn--light {
+  color: var(--black);
+  border-color: var(--line-dark);
+  background: var(--white);
+}
+
+.circle-btn--light:hover {
+  background: var(--black);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+
+.circle-btn--dark {
+  color: var(--grey);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.circle-btn--light-solid {
+  color: var(--black);
+  background: var(--white);
+  border-color: var(--white);
+}
+
+.circle-btn--light-solid:hover {
+  transform: scale(1.1) rotate(45deg);
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    transform 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+.pill-btn::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  -webkit-mask: var(--icon-arrow-ne) center / contain no-repeat;
+  mask: var(--icon-arrow-ne) center / contain no-repeat;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.pill-btn:hover {
+  transform: translateY(-3px);
+}
+
+.pill-btn:hover::after {
+  transform: translate(3px, -3px);
+}
+
+.pill-btn--light {
+  background: var(--white);
+  color: var(--black);
+}
+
+.pill-btn--dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+.social {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: background-color 0.3s var(--ease-out);
+}
+
+.social::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.social--instagram {
+  --icon: var(--icon-instagram);
+}
+
+.social--youtube {
+  --icon: var(--icon-youtube);
+}
+
+.social--x {
+  --icon: var(--icon-x);
+}
+
+.social:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
